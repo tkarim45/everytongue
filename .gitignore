@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# EveryTongue artifacts
+models/
+checkpoints/
+results/
+*.log
+
+# Tooling
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
