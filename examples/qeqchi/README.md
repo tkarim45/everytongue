@@ -35,7 +35,7 @@ everytongue serve --model ./models/spa-kek
 
 Notes:
 
-- `kek_Latn` is not an NLLB code — EveryTongue registers it as a new language and
+- `kek_Latn` is not an NLLB code. EveryTongue registers it as a new language and
   warm-starts its embedding from Spanish (`--similar-to spa_Latn`), the
   dominant contact language.
 - With only ~660 pairs, expect word- and phrase-level competence rather than

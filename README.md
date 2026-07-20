@@ -1,8 +1,8 @@
-# EveryTongue — your language deserves a translator
+# EveryTongue: your language deserves a translator
 
 **Train a neural translator for ANY language from a spreadsheet. No ML experience required.**
 
-Google Translate supports ~130 languages. Humans speak ~7,000. Thousands of languages — many of them endangered — have *zero* translation tooling, even when communities have already collected dictionaries and phrase books.
+Google Translate supports ~130 languages. Humans speak ~7,000. Thousands of languages, many of them endangered, have *zero* translation tooling, even when communities have already collected dictionaries and phrase books.
 
 EveryTongue closes that gap: give it a spreadsheet of sentence pairs, get back a working neural translator with a web UI.
 
@@ -32,7 +32,7 @@ If your language has a spreadsheet like this one, **you can do the same today.**
 
 ## Why this works when naive fine-tuning fails
 
-Fine-tuning a translation model on a tiny dataset usually produces garbage (`Xk'a'a'a'a'a'...` — ask us how we know). EveryTongue bakes in the low-resource recipe:
+Fine-tuning a translation model on a tiny dataset usually produces garbage (`Xk'a'a'a'a'a'...`, ask us how we know). EveryTongue bakes in the low-resource recipe:
 
 | Problem | What EveryTongue does |
 |---|---|
@@ -83,11 +83,11 @@ EveryTongue cleans it for you: strips whitespace, drops empties and duplicates, 
 
 ## Language codes
 
-Use [NLLB-200 codes](https://github.com/facebookresearch/flores/blob/main/flores200/README.md#languages-in-flores-200) (`spa_Latn`, `eng_Latn`, `quy_Latn`...). If your language isn't in the list, **invent a code** (ISO 639-3 + script, e.g. `kek_Latn` for Q'eqchi') and pass `--similar-to` with the closest language NLLB knows — a related language, or the dominant contact language your speakers also use.
+Use [NLLB-200 codes](https://github.com/facebookresearch/flores/blob/main/flores200/README.md#languages-in-flores-200) (`spa_Latn`, `eng_Latn`, `quy_Latn`...). If your language isn't in the list, **invent a code** (ISO 639-3 + script, e.g. `kek_Latn` for Q'eqchi') and pass `--similar-to` with the closest language NLLB knows, a related language, or the dominant contact language your speakers also use.
 
 ## Hardware
 
-Works on CPU, Apple Silicon (MPS), and NVIDIA GPUs. A few hundred pairs fine-tune in minutes on a free Colab T4 — and overnight on a laptop CPU is fine too.
+Works on CPU, Apple Silicon (MPS), and NVIDIA GPUs. A few hundred pairs fine-tune in minutes on a free Colab T4, and overnight on a laptop CPU is fine too.
 
 ## Roadmap
 
@@ -99,13 +99,13 @@ Works on CPU, Apple Silicon (MPS), and NVIDIA GPUs. A few hundred pairs fine-tun
 
 ## Contributing
 
-The most valuable contribution is **training a model for a language that has nothing.** Open an issue with your language and dataset size — we'll help you get it working, and feature it here.
+The most valuable contribution is **training a model for a language that has nothing.** Open an issue with your language and dataset size, we'll help you get it working, and feature it here.
 
 | Language | Pairs | chrF++ | Trained by |
 |---|---|---|---|
-| Q'eqchi' (kek) | 656 | — | flagship example |
+| Q'eqchi' (kek) | 656 |, | flagship example |
 | *your language here* | | | |
 
 ## License
 
-MIT — because language tools should belong to the communities that need them.
+MIT, because language tools should belong to the communities that need them.
