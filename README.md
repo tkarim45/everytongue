@@ -15,6 +15,13 @@ everytongue serve --model ./models/spa-kek
 
 That's it. A spreadsheet in, a translator out.
 
+
+## Architecture
+
+![architecture](docs/assets/architecture.png)
+
+*Interactive/exportable version: [`docs/assets/architecture.html`](docs/assets/architecture.html).*
+
 ## The flagship demo: Q'eqchi'
 
 Q'eqchi' is a Mayan language spoken by ~800,000 people in Guatemala and Belize. It is not in Google Translate. It is not in NLLB-200. For machine translation purposes, it barely exists.
