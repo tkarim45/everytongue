@@ -185,65 +185,96 @@
     <div class="header"><div class="header-row"><div class="pulse-dot"></div>
       <h1>EveryTongue — Architecture</h1>
       <div class="toolbar"><div class="toolbar-actions"><button onclick="copyAsImage(this)">📋 Copy</button><button onclick="downloadPNG(this)">🖼️ PNG</button><button onclick="downloadPDF(this)">📄 PDF</button></div><button class="toolbar-toggle" onclick="this.parentElement.classList.toggle('expanded')">⋯</button></div>
-    </div><p class="subtitle">Train a neural translator for ANY language from a spreadsheet — a low-resource recipe on NLLB-200. Flagship demo: Q'eqchi' (Mayan). Pip-installable.</p></div>
-    <div class="diagram-container"><svg viewBox="0 0 1280 600">
+    </div><p class="subtitle">Train a neural translator for ANY language from a spreadsheet. Google Translate covers ~130 languages; humans speak ~7,000. A spreadsheet in, a working translator out.</p></div>
+    <div class="diagram-container"><svg viewBox="0 0 1310 715">
 <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/></marker><marker id="loop" markerWidth="11" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="#22d3ee"/></marker><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern></defs>
-<rect width="1280" height="600" fill="url(#grid)"/>
-<rect x="24" y="150" width="830" height="300" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="38" y="168" fill="#34d399" font-size="10" font-weight="600">① TRAIN  ·  spreadsheet → fine-tuned translator</text>
-<rect x="880" y="150" width="376" height="300" rx="12" fill="rgba(34,211,238,0.04)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="894" y="168" fill="#22d3ee" font-size="10" font-weight="600">② USE</text>
-<line x1="215" y1="259" x2="250" y2="259" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="420" y1="259" x2="455" y2="259" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="540" y1="157" x2="540" y2="228" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="540" y="194" fill="#94a3b8" font-size="8.5" text-anchor="middle">adapt</text>
-<line x1="625" y1="259" x2="660" y2="259" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<path d="M 788 228 C 827 228, 827 126, 867 126" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<path d="M 788 290 C 827 290, 827 391, 867 391" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<rect x="45" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="45" y="228" width="170" height="62" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="130" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Spreadsheet</text>
-<text x="130" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">parallel sentences</text>
-<rect x="250" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="228" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Data Prep</text>
-<text x="335" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">tokenize + split</text>
-<rect x="455" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="455" y="95" width="170" height="62" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
-<text x="540" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">NLLB-200</text>
-<text x="540" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">base model</text>
-<rect x="455" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="455" y="228" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="540" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Fine-tune</text>
-<text x="540" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">low-resource recipe</text>
-<rect x="660" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="660" y="228" width="170" height="62" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
-<text x="745" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Translator</text>
-<text x="745" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">any language</text>
-<rect x="867" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="867" y="95" width="170" height="62" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-<text x="952" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Web UI</text>
-<text x="952" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">translate box</text>
-<rect x="867" y="360" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="867" y="360" width="170" height="62" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-<text x="952" y="380" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">CLI / pip</text>
-<text x="952" y="396" fill="#94a3b8" font-size="9" text-anchor="middle">installable</text>
-<text x="40" y="572" fill="#fff" font-size="10" font-weight="600">Legend</text>
-<rect x="106" y="563" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
-<text x="126" y="572" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
-<rect x="223" y="563" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
-<text x="243" y="572" fill="#94a3b8" font-size="8.5">Backend</text>
-<rect x="312" y="563" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
-<text x="332" y="572" fill="#94a3b8" font-size="8.5">Data/Index</text>
-<rect x="422" y="563" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
-<text x="442" y="572" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
-<rect x="539" y="563" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
-<text x="559" y="572" fill="#94a3b8" font-size="8.5">Safety/Gate</text>
-<rect x="656" y="563" width="15" height="10" rx="2" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1"/>
-<text x="676" y="572" fill="#94a3b8" font-size="8.5">Pipeline</text>
+<rect width="1310" height="715" fill="url(#grid)"/>
+<rect x="79" y="49" width="1152" height="158" rx="12" fill="rgba(167,139,250,0.04)" stroke="#a78bfa" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="93" y="68" fill="#a78bfa" font-size="10" font-weight="600">① SPREADSHEET IN</text>
+<rect x="79" y="269" width="1152" height="158" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="93" y="288" fill="#34d399" font-size="10" font-weight="600">② THE LOW-RESOURCE RECIPE · what stops naive fine-tuning failing</text>
+<rect x="79" y="489" width="832" height="158" rx="12" fill="rgba(34,211,238,0.04)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="93" y="508" fill="#22d3ee" font-size="10" font-weight="600">③ OUT</text>
+<line x1="255" y1="140" x2="414" y2="140" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="334" y="133" fill="#cbd5e1" font-size="8.5" text-anchor="middle">any format</text>
+<line x1="586" y1="140" x2="735" y2="140" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="661" y="133" fill="#cbd5e1" font-size="8.5" text-anchor="middle">cleaned pairs</text>
+<line x1="885" y1="140" x2="1055" y2="140" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="970" y="133" fill="#cbd5e1" font-size="8.5" text-anchor="middle">fine-tune target</text>
+<line x1="1130" y1="174" x2="1130" y2="319" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1176" y="249" fill="#cbd5e1" font-size="8.5" text-anchor="middle">register code</text>
+<line x1="1055" y1="360" x2="885" y2="360" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="970" y="353" fill="#cbd5e1" font-size="8.5" text-anchor="middle">warm-started</text>
+<line x1="735" y1="360" x2="575" y2="360" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="655" y="353" fill="#cbd5e1" font-size="8.5" text-anchor="middle">best ckpt</text>
+<line x1="425" y1="360" x2="255" y2="360" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="340" y="353" fill="#cbd5e1" font-size="8.5" text-anchor="middle">chrF++ score</text>
+<line x1="180" y1="394" x2="180" y2="546" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="208" y="473" fill="#cbd5e1" font-size="8.5" text-anchor="middle">web UI</text>
+<line x1="810" y1="401" x2="810" y2="539" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="854" y="473" fill="#cbd5e1" font-size="8.5" text-anchor="middle">flagship run</text>
+<rect x="105" y="99" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="105" y="99" width="150" height="82" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="180" y="121" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Spreadsheet</text>
+<text x="180" y="139" fill="#94a3b8" font-size="9.0" text-anchor="middle">CSV/TSV/XLSX/JSON</text>
+<text x="180" y="154" fill="#94a3b8" font-size="9.0" text-anchor="middle">2 text columns</text>
+<rect x="414" y="99" width="172" height="82" rx="7" fill="#0f172a"/>
+<rect x="414" y="99" width="172" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="500" y="121" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Cleaner</text>
+<text x="500" y="139" fill="#94a3b8" font-size="9.0" text-anchor="middle">strip · drop empty + dupes</text>
+<text x="500" y="154" fill="#94a3b8" font-size="9.0" text-anchor="middle">filter over-long · warn</text>
+<rect x="735" y="106" width="150" height="67" rx="7" fill="#0f172a"/>
+<rect x="735" y="106" width="150" height="67" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="810" y="128" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Train/Val/Test</text>
+<text x="810" y="146" fill="#94a3b8" font-size="9.0" text-anchor="middle">real held-out split</text>
+<rect x="1055" y="106" width="150" height="67" rx="7" fill="#0f172a"/>
+<rect x="1055" y="106" width="150" height="67" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="1130" y="128" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">NLLB-200</text>
+<text x="1130" y="146" fill="#94a3b8" font-size="9.0" text-anchor="middle">200-language prior</text>
+<rect x="1055" y="319" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="1055" y="319" width="150" height="82" rx="7" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="1130" y="341" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">New Lang Token</text>
+<text x="1130" y="359" fill="#94a3b8" font-size="9.0" text-anchor="middle">warm-start embedding</text>
+<text x="1130" y="374" fill="#94a3b8" font-size="9.0" text-anchor="middle">from --similar-to</text>
+<rect x="735" y="319" width="151" height="82" rx="7" fill="#0f172a"/>
+<rect x="735" y="319" width="151" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="810" y="341" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Fine-tune</text>
+<text x="810" y="359" fill="#94a3b8" font-size="9.0" text-anchor="middle">early stop + best ckpt</text>
+<text x="810" y="374" fill="#94a3b8" font-size="9.0" text-anchor="middle">dynamic padding</text>
+<rect x="425" y="319" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="425" y="319" width="150" height="82" rx="7" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="500" y="341" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">eval</text>
+<text x="500" y="359" fill="#94a3b8" font-size="9.0" text-anchor="middle">chrF++ headline</text>
+<text x="500" y="374" fill="#94a3b8" font-size="9.0" text-anchor="middle">BLEU secondary</text>
+<rect x="105" y="326" width="151" height="67" rx="7" fill="#0f172a"/>
+<rect x="105" y="326" width="151" height="67" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="180" y="348" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">translate</text>
+<text x="180" y="366" fill="#94a3b8" font-size="9.0" text-anchor="middle">beam + no_repeat_ngram</text>
+<rect x="105" y="546" width="150" height="67" rx="7" fill="#0f172a"/>
+<rect x="105" y="546" width="150" height="67" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="180" y="568" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">serve</text>
+<text x="180" y="586" fill="#94a3b8" font-size="9.0" text-anchor="middle">local web UI</text>
+<rect x="735" y="539" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="735" y="539" width="150" height="82" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="810" y="561" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Q'eqchi' Demo</text>
+<text x="810" y="579" fill="#94a3b8" font-size="9.0" text-anchor="middle">656 spa↔kek pairs</text>
+<text x="810" y="594" fill="#94a3b8" font-size="9.0" text-anchor="middle">not in NLLB or Google</text>
+<text x="40" y="687" fill="#fff" font-size="10" font-weight="600">Legend</text>
+<rect x="106" y="678" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+<text x="126" y="687" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
+<rect x="210.1" y="678" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="230.1" y="687" fill="#94a3b8" font-size="8.5">Backend</text>
+<rect x="293.79999999999995" y="678" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
+<text x="313.79999999999995" y="687" fill="#94a3b8" font-size="8.5">Data/Index</text>
+<rect x="392.79999999999995" y="678" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
+<text x="412.79999999999995" y="687" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
+<rect x="496.9" y="678" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
+<text x="516.9" y="687" fill="#94a3b8" font-size="8.5">Eval/Gate</text>
+<rect x="590.8" y="678" width="15" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/>
+<text x="610.8" y="687" fill="#94a3b8" font-size="8.5">External</text>
 </svg></div>
-    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>Train</h3></div><ul><li>• parallel sentences from a spreadsheet</li><li>• low-resource fine-tune recipe on NLLB-200</li><li>• works for languages with little data</li></ul></div><div class="card"><div class="card-header"><div class="card-dot violet"></div><h3>The model</h3></div><ul><li>• a fine-tuned translator for your language</li><li>• flagship demo: Q'eqchi' (Mayan)</li><li>• serve.py + CLI + importable library</li></ul></div><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>Use</h3></div><ul><li>• web UI translate box</li><li>• pip-installable CLI</li><li>• one recipe, any language pair</li></ul></div></div>
-    <p class="footer">everytongue · NLLB-200 · transformers · web UI</p>
+    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot violet"></div><h3>Spreadsheet in</h3></div><ul><li>• CSV / TSV / Excel / JSON / JSONL with two text columns</li><li>• cleaned automatically: whitespace stripped, empties and duplicates dropped, over-long rows filtered</li><li>• warns out loud when the dataset is too small to expect good results</li><li>• trains from as few as 20 pairs; a few thousand gets genuinely usable translations</li></ul></div><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>Why naive fine-tuning fails and this doesn't</h3></div><ul><li>• starts from NLLB-200's 200-language prior, not a bilingual model</li><li>• invents the missing language token and warm-starts its embedding from the closest known language via --similar-to</li><li>• real train/val/test split with early stopping and best-checkpoint restore, so a tiny set can't overfit silently</li><li>• beam search + no_repeat_ngram_size kills the degenerate repetition a small fine-tune usually produces</li><li>• chrF++ is the headline metric, because BLEU is meaningless on morphologically rich languages</li></ul></div><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>The flagship demo</h3></div><ul><li>• Q'eqchi' is a Mayan language with ~800,000 speakers, in neither Google Translate nor NLLB-200</li><li>• 656 Spanish↔Q'eqchi' sentence pairs ship in examples/qeqchi, so the demo is runnable today</li><li>• pip install everytongue, then train · translate · eval · serve</li></ul></div></div>
+    <p class="footer">everytongue · NLLB-200 · transformers · chrF++ · pip-installable CLI + web UI</p>
   </div>
 <script>
     async function copyAsImage(btn) {
